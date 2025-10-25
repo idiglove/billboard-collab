@@ -89,7 +89,7 @@ export class DrawingCanvas {
       // Preview shape
       this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
       this.ctx.drawImage(this.tempCanvas, 0, 0);
-      this.drawShape(this.startX, this.startY, x, y, this.currentColor, this.currentLineWidth);
+      this.drawShape(this.currentTool, this.startX, this.startY, x, y, this.currentColor, this.currentLineWidth);
       return null;
     }
   }
@@ -116,6 +116,7 @@ export class DrawingCanvas {
   }
 
   drawRemote(event: DrawEvent) {
+    console.log('Drawing remote event:', event);
     if (event.type === 'draw' && event.points && event.points.length >= 2) {
       this.ctx.strokeStyle = event.color;
       this.ctx.lineWidth = event.lineWidth;
@@ -126,17 +127,17 @@ export class DrawingCanvas {
       this.ctx.lineTo(event.points[1].x, event.points[1].y);
       this.ctx.stroke();
     } else if (event.type === 'shape' && event.startX !== undefined && event.startY !== undefined && event.endX !== undefined && event.endY !== undefined) {
-      this.drawShape(event.startX, event.startY, event.endX, event.endY, event.color, event.lineWidth);
+      this.drawShape(event.tool, event.startX, event.startY, event.endX, event.endY, event.color, event.lineWidth);
     }
   }
 
-  private drawShape(startX: number, startY: number, endX: number, endY: number, color: string, lineWidth: number) {
+  private drawShape(tool: Tool, startX: number, startY: number, endX: number, endY: number, color: string, lineWidth: number) {
     this.ctx.strokeStyle = color;
     this.ctx.lineWidth = lineWidth;
     this.ctx.lineCap = 'round';
     this.ctx.lineJoin = 'round';
 
-    switch (this.currentTool) {
+    switch (tool) {
       case 'rectangle':
         this.ctx.strokeRect(startX, startY, endX - startX, endY - startY);
         break;

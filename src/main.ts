@@ -21,10 +21,19 @@ class App {
 
   private setupSocketListeners() {
     this.socket.on('connect', () => {
-      console.log('Connected to server');
+      console.log('✅ Connected to WebSocket server');
+    });
+
+    this.socket.on('connect_error', (error: Error) => {
+      console.error('❌ Connection error:', error);
+    });
+
+    this.socket.on('disconnect', () => {
+      console.log('🔌 Disconnected from server');
     });
 
     this.socket.on('userCount', (count: number) => {
+      console.log('👥 User count:', count);
       const userCountElement = document.getElementById('userCount');
       if (userCountElement) {
         userCountElement.textContent = count.toString();
@@ -32,6 +41,7 @@ class App {
     });
 
     this.socket.on('draw', (event: CanvasEvent) => {
+      console.log('📨 Received draw event:', event);
       if (event.type === 'clear') {
         this.canvas.clear();
       } else {
@@ -40,6 +50,7 @@ class App {
     });
 
     this.socket.on('clear', () => {
+      console.log('🗑️ Received clear event');
       this.canvas.clear();
     });
   }
@@ -64,6 +75,7 @@ class App {
       const y = e.clientY - rect.top;
       const event = this.canvas.draw(x, y);
       if (event) {
+        console.log('📤 Sending draw event:', event);
         this.socket.emit('draw', event);
       }
     });
@@ -75,6 +87,7 @@ class App {
       const y = e.clientY - rect.top;
       const event = this.canvas.stopDrawing(x, y);
       if (event) {
+        console.log('📤 Sending shape event:', event);
         this.socket.emit('draw', event);
       }
       isDrawing = false;
