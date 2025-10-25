@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billboard Collab - Multiplayer Drawing</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="toolbar">
+        <h1>Billboard Collab</h1>
+        <div class="tools">
+          <button id="pencil" class="tool active" title="Pencil">✏️</button>
+          <button id="rectangle" class="tool" title="Rectangle">⬜</button>
+          <button id="circle" class="tool" title="Circle">⭕</button>
+          <button id="line" class="tool" title="Line">📏</button>
+          <input type="color" id="colorPicker" value="#000000" title="Color">
+          <input type="range" id="lineWidth" min="1" max="20" value="2" title="Line Width">
+          <button id="clear" class="danger" title="Clear Canvas">🗑️ Clear</button>
+        </div>
+        <div class="users">
+          <span>👥 Users: <span id="userCount">0</span></span>
+        </div>
+      </div>
+      <canvas id="canvas"></canvas>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
